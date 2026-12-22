@@ -1,0 +1,7 @@
+*.xlsx binary
+*.png binary
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.cff text eol=lf
+SHA256SUMS text eol=lf
