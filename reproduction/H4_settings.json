@@ -1,0 +1,37 @@
+{
+  "nominal_FPR": 0.001,
+  "H4_margin_FPR_squared": 1e-8,
+  "fit_models": [
+    "Bingham",
+    "ACG"
+  ],
+  "fit_blocks_per_model": 32,
+  "photographs_per_fit_block": 160,
+  "calibration_photographs": 9000,
+  "calibration_folds": 5,
+  "evaluation_photographs_per_roster": 30000,
+  "evaluation_rosters": [
+    "V1",
+    "V2"
+  ],
+  "keys": 192,
+  "scale_moment": 4,
+  "ratio_exponent": 1.2,
+  "photographer_penalty_lambda": 0.016,
+  "primary_rules": {
+    "binary": "B",
+    "augmented": "T1",
+    "shifted_control": "Tshift"
+  },
+  "evaluation_bootstrap_replicates": 2000,
+  "calibration_refits": 100,
+  "strict_exceedance": true,
+  "budget_range": [
+    1,
+    191
+  ],
+  "excluded_boundary_ties": [
+    111,
+    133
+  ]
+}

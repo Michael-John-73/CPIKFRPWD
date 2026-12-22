@@ -1,19 +1,12 @@
-"""Supplementary Code 1. Reproduce H4 from the saved forecasts and counts.
+"""I reproduce H4 from saved forecasts and counts.
 
-Use Python 3.11 or later with the standard library. Place the unmodified
-Supplementary_Data_1.xlsx alongside this script. Run either identical copy.
+I use Python 3.11 or later with the standard library. I keep the workbook
+beside this script and run `python Supplementary_Code_1.py`.
 
-    python Supplementary_Code_1.py
-    python Supplementary_Code_1.txt
-
-The script checks each data sheet against the SHA-256 digest of its source
-CSV file after normalizing line endings to LF. It reads decimal values as
-text until all checks pass. The calculation uses no images or network access.
-
-Standard output contains JSON with the four H4 comparisons, zero weights
-on the directional prior, top-20 inspections, a summary over inspection
-budgets and five example budgets. Call run() to obtain all eligible budgets.
-The script does not refit predictors or resample photographs.
+I reconstruct the saved CSV records, normalize line endings to LF, and verify
+each SHA-256 digest before converting numeric text. I report the four H4
+comparisons, prior weights, top-20 inspections and five example budgets.
+I use run() for the complete set of eligible budgets.
 """
 import csv
 import hashlib
@@ -39,7 +32,7 @@ HASHES = {
 
 
 def _worksheet_csv(book, part, shared):
-    """Rebuild the original comma-separated records without rounding."""
+    """I rebuild the original comma-separated records without rounding."""
     buffer = io.StringIO(newline="")
     writer = csv.writer(buffer, lineterminator="\n")
     with book.open(part) as source:
@@ -50,7 +43,7 @@ def _worksheet_csv(book, part, shared):
             number += 1
             values = []
             for col, cell in enumerate(row.findall("{*}c")):
-                ref = f"{chr(65 + col)}{number}"  # The widest sheet ends at L.
+                ref = f"{chr(65 + col)}{number}"  # I use L as the last column in the widest sheet.
                 if cell.get("r") != ref or cell.find("{*}f") is not None:
                     raise ValueError(f"Unexpected position or formula at {part} {ref}")
                 kind = cell.get("t", "n")
@@ -68,7 +61,7 @@ def _worksheet_csv(book, part, shared):
 
 
 def _verified_inputs():
-    """Check each complete data sheet before parsing any numeric input."""
+    """I verify each worksheet before parsing the numeric values."""
     path = BASE / "Supplementary_Data_1.xlsx"
     if not path.is_file():
         raise FileNotFoundError(f"Place {path.name} in the same directory as this script.")

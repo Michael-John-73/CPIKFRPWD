@@ -1,0 +1,5 @@
+Model,Set,Eligible pairs,B missed pairs,T1 missed pairs,B keys missed,T1 keys missed
+Bingham,V1,1472,239,256,8/46,8/46
+Bingham,V2,1696,364,320,12/53,10/53
+ACG,V1,1472,239,254,8/46,8/46
+ACG,V2,1696,364,320,12/53,10/53

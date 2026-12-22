@@ -1,0 +1,14 @@
+Comparison,Contrast,Bingham V1,Bingham V2,ACG V1,ACG V2,E,C
+Binary reference,B-T1,2.3529,1.8109,2.3474,1.8052,4,4
+Binary reference,B-S1,2.0824,1.6351,2.0772,1.6296,4,4
+Binary reference,B-T0,3.2857,2.2520,3.2797,2.2447,4,4
+Binary reference,B-S0,2.8355,2.0145,2.8295,2.0071,4,4
+Tail estimate,S1-T1,0.2705,0.1758,0.2701,0.1756,4,4
+Tail estimate,S0-T0,0.4502,0.2375,0.4502,0.2375,4,2
+Regularization,T0-T1,-0.9327,-0.4411,-0.9323,-0.4395,2,0
+Regularization,Tiso-T1,-0.4891,-0.2659,-0.4892,-0.2650,4,2
+Regularization,S0-S1,-0.7531,-0.3794,-0.7523,-0.3775,2,0
+Regularization,M0-M1,-1.0934,-0.9363,-1.0891,-0.9317,4,2
+Other controls,M1-T1,1.3335,1.0000,1.3321,0.9982,4,4
+Other controls,M0-T0,1.1728,0.5048,1.1754,0.5060,0,0
+Other controls,Tshift-T1,2.3665,1.7951,2.3605,1.7901,4,4

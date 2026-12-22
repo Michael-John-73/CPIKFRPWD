@@ -1,5 +1,5 @@
-# H4 inputs and replay code
+# H4 replay inputs and source
 
-Keep `Supplementary_Data_1.xlsx` beside `Supplementary_Code_1.py`. The workbook is the original supplementary data file, including the stored precision of each value. The Python script checks the reconstructed CSV digests before converting values to numbers.
+I keep the bundled workbook beside `Supplementary_Code_1.py`. I use `export_manuscript.py` to recompute Tables 1–5 and the plotted series, and I use `render_figures.py` to redraw Figures 2–3. I supply saved interval endpoints in `inputs/` so the replay can reconstruct the plotted interval marks and table interval classifications without contributor-level records.
 
-From the package root, run `python -I -B reproduction/Supplementary_Code_1.py` for the compact result. Run `python -I -B verify.py` to verify the complete output. See the [reproduction guide](../docs/reproduction.md) for worksheet definitions and manuscript cross-references.
+I run the commands in the [reproduction guide](../docs/reproduction.md) from the package root. I also provide [the registered settings](H4_settings.json) as a separate machine-readable record.

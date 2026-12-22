@@ -1,2 +1,3 @@
 __pycache__/
-replay_results.json
+.venv/
+replay/

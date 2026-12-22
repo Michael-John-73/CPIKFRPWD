@@ -1,5 +1,5 @@
-# License and sources
+# Scope and rights
 
-This release carries no blanket software or data license declaration. The study's workflow preview includes crops of four iNaturalist Open Data photographs recorded under CC0 in the study manifest. The thumbnails are embedded as display examples. The workbook contains derived aggregate counts, forecasts and weights.
+I distribute derived H4 counts, forecasts, weights, interval summaries, and the scripts used for this replay. I include no blanket license for the code and data in this package.
 
-Third-party datasets and the original watermark detector retain their respective terms. The source providers are [iNaturalist Open Data](https://github.com/inaturalist/inaturalist-open-data) and the [original detector implementation](https://github.com/facebookresearch/ssl_watermarking).
+I use four cropped CC0 examples from [iNaturalist Open Data](https://github.com/inaturalist/inaturalist-open-data) in Figure 1. I include the finished illustration, and I link the [upstream detector](https://github.com/facebookresearch/ssl_watermarking/tree/3e65334bd28ecbc66756f0179def9dc4c88a6acc) for reference.
