@@ -2,7 +2,7 @@
 
 ## 1. Environment
 
-I verified the release in a newly extracted directory on Windows 11 with **CPython 3.12.0**. I use the Python standard library for the numeric replay, CSV tables, and plot series. I need no pip installation for those steps. I use Matplotlib **3.10.7**, NumPy **2.3.5**, and Pillow **12.0.0** for the optional plotting environment. I record the full tested dependency pins in [requirements-plot.txt](../requirements-plot.txt).
+I verified the release in a newly extracted directory on Windows 11 with **CPython 3.12.0**. I use the Python standard library for the numeric replay, CSV tables, and plot series. I need no pip installation for those steps. I use Matplotlib **3.10.7**, NumPy **2.3.5**, and Pillow **12.0.0** for the optional plotting environment. I list every plotting dependency, its tested version and its role in the [README software tables](../README.md#software-i-use-and-versions). I install the pinned versions from [requirements-plot.txt](../requirements-plot.txt).
 
 For the original image scoring I used Python 3.12.0, NumPy 2.3.5, PyTorch 2.7.1, torchvision 0.22.1 and CUDA 12.8 on an RTX 5080. Those versions document the original run. My public replay reads fixed forecasts, counts, and interval summaries on CPU.
 

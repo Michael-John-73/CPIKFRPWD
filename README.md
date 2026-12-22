@@ -103,6 +103,50 @@ I report MSE and MSE differences in 10⁻⁸ FPR² for Tables 1–3A. I express 
 | 25 | 0/64 | +12.00 | +20.00 | 88.85 | 111.42 | 125.85 | 148.42 |
 | 30 | 28/64 | -4.50 | -8.66 | 78.79 | 114.44 | 95.07 | 130.60 |
 
+## Software I use and versions
+
+I check the numeric results and regenerate the tables and plot data on CPU. I install the plotting packages when I want to draw Figures 2 and 3 from those data.
+
+| Program or module | Verified version | How I use it |
+| --- | --- | --- |
+| Windows 11 (x64) | 10.0.26300 | I verified the archive in this environment. |
+| CPython | 3.12.0 | I run the numeric replay, integrity checks, and table and plot-data export. |
+| Python standard library | Included with CPython 3.12.0 | I read XLSX inputs with `zipfile` and `xml.etree.ElementTree`, check data with `hashlib`, and export results with `csv` and `json`. |
+| pip | 23.2.1 | I use this installer to set up the optional plotting environment. |
+
+### Plotting libraries
+
+I install the following exact versions, including Matplotlib's dependencies, from [requirements-plot.txt](requirements-plot.txt).
+
+| Package | Pinned version | How I use it |
+| --- | --- | --- |
+| `matplotlib` | `3.10.7` | I draw and export Figures 2 and 3. |
+| `numpy` | `2.3.5` | I use Matplotlib's array and numerical backend. |
+| `pillow` | `12.0.0` | I use the plotting stack's image input and output support. |
+| `contourpy` | `1.3.3` | I retain the contour backend required by Matplotlib. |
+| `cycler` | `0.12.1` | I retain the plotting style-cycle dependency. |
+| `fonttools` | `4.62.1` | I retain the font-handling dependency for figure export. |
+| `kiwisolver` | `1.5.0` | I retain the layout solver used by Matplotlib. |
+| `packaging` | `25.0` | I retain the version utility required by the plotting stack. |
+| `pyparsing` | `3.3.2` | I retain the parser required by Matplotlib. |
+| `python-dateutil` | `2.9.0.post0` | I retain Matplotlib's date utility dependency. |
+| `six` | `1.17.0` | I retain the compatibility dependency used by python-dateutil. |
+
+### Recorded original image-scoring environment
+
+I record this environment for the original experiment. I use the files in this package to replay saved forecasts and counts on CPU.
+
+| Program, library, or hardware | Recorded version or specification | How I used it |
+| --- | --- | --- |
+| CPython | 3.12.0 | I used this interpreter for the original H4 run. |
+| NumPy | 2.3.5 | I used this array library for the study calculations. |
+| PyTorch | 2.7.1 | I used this framework for detector execution. |
+| torchvision | 0.22.1 | I used this vision library in the detector environment. |
+| NVIDIA CUDA | 12.8 | I used this GPU runtime. |
+| NVIDIA GeForce RTX 5080 | 16 GB VRAM | I used this GPU for the original image scoring. |
+| Pillow | 12.0.0 | I recorded this version in the later component analysis. |
+| SciPy | 1.17.0 | I recorded this version in the later component analysis. |
+
 ## How I reproduce the exhibits
 
 I use **Python 3.12.0** for the verified replay. I use only the Python standard library to check the data and regenerate the tables and plotted series.
@@ -135,4 +179,4 @@ I use the supplied Figure 1 as the static workflow illustration. In the [reprodu
 | [Exact plotting versions](requirements-plot.txt) | Verified version pins for optional plotting |
 | [SHA256SUMS](SHA256SUMS) | Package checksums |
 
-I release this reproduction package as **v1.1.0**. I start from the frozen forecasts, aggregate counts and archived interval endpoints. Image scoring, refitting from raw features and new photographer resampling require the original study inputs. [Scope and rights](LICENSE_STATUS.md)
+I release this reproduction package as **v1.1.1**. I start from the frozen forecasts, aggregate counts and archived interval endpoints. Image scoring, refitting from raw features and new photographer resampling require the original study inputs. [Scope and rights](LICENSE_STATUS.md)
