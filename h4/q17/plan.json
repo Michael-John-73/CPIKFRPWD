@@ -1,0 +1,64 @@
+{
+  "purpose": "Q17. Post hoc H4 component comparison. V1 and V2 outcomes and earlier development results are already known. This is not a prospective registration, a new hypothesis, a replacement for any original rule or an independent replication.",
+  "input": "R18/v001 H4 calibration replay and original H4 Y09 evaluation replay. No photographs, new keys or model selection.",
+  "original_run": "h4-inat-lambda016-20261218",
+  "calibration_sha256": "f7d8e52feb377946fd92a7c6f8f5c9bf903a5bc413ddc61edb193978ccbffef7",
+  "evaluation_sha256": "a6ec6158e12ec3e0ab0e88c6d9947f6f7cd7810ffb820e0cfd6e9949f493a042",
+  "calibration_n": 9000,
+  "folds": 5,
+  "authors": 1081,
+  "alpha": 0.001,
+  "absolute_projection": true,
+  "dimension": 2048,
+  "moment": 4,
+  "exponent": 1.2,
+  "lambda": 0.016,
+  "priors": [
+    "Bingham",
+    "ACG"
+  ],
+  "blocks": 32,
+  "keys": 192,
+  "evaluation_n": 30000,
+  "rules": [
+    "B",
+    "S0",
+    "S1",
+    "M0",
+    "M1",
+    "T0",
+    "T1",
+    "Tiso",
+    "Tshift"
+  ],
+  "controls": "Identical to development Table 10. Fit on calibration only. Validate B,T1,Tshift against original forecasts, then save all predictions before computing paired descriptive contrasts.",
+  "differences": [
+    "S1-T1",
+    "S0-T0",
+    "T0-T1",
+    "Tiso-T1",
+    "S0-S1",
+    "B-T1",
+    "B-S1",
+    "B-T0",
+    "B-S0",
+    "M1-T1",
+    "M0-T0",
+    "M0-M1",
+    "Tshift-T1"
+  ],
+  "scale": "Mean squared forecast error in FPR squared. First square per key and fit then average over 32 fits and 192 keys. Left minus right, positive favors right. Report all contrasts in all four cells. No selection, no new threshold or test.",
+  "evaluation_author_sensitivity": "Resample evaluation authors with replacement per roster, retaining all their photos, all keys and fixed forecasts. Use paired draws across rules and families. NumPy multinomial PCG64. Marginal percentile ranges, no simultaneous or population interpretation.",
+  "author_resamples": 2000,
+  "eval_seeds": {
+    "V1": 441701,
+    "V2": 441702
+  },
+  "calibration_sensitivity": "Separately resample calibration authors with replacement within their original folds. Keep each sampled copy as a separate cluster. Refit each rule with fixed priors and original evaluation targets. Marginal descriptive percentile ranges only.",
+  "refits": 100,
+  "refit_seed": 441703,
+  "percentiles": [
+    0.025,
+    0.975
+  ]
+}

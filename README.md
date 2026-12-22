@@ -1,5 +1,27 @@
 # Continuous projections improve key-specific false-positive rate prediction for an image watermark detector
 
+## Reproduction release v2.0.0
+
+I provide the original decision replay for H1, H1-X, H2, H2-R and H3, as well as the complete executable H4 workflow from source photographs through detector features, calibration, evaluation and manuscript analyses.
+
+| Starting point | Included inputs and code | What I reproduce |
+|---|---|---|
+| Historical packed detector events and frozen forecasts | Three 50,000-image rosters, exact key panels, forecasts, ranking orders, thresholds, hypothesis margins and the sample-size simulation | H1, H1-X and H2-R supported. H2 and H3 did not meet their respective margins. |
+| Archived H4 feature and score arrays | 5,120 fit features, 9,000 calibration score vectors, evaluation event bits for V1 and V2, fit settings and reference predictions | Both directional priors, calibration, H4 decision, the split-specific gains and nine calibration rules. |
+| Original H4 photographs | Frozen iNaturalist roster of 74,120 public object IDs, sizes, SHA-256, role/fold assignments, anonymous photographer group codes, keys, pinned detector sources and checkpoint download specifications | Image decoding, feature extraction, fixed-key detection, fit, evaluation and component intervals. I construct the official provider URL from each object ID and reuse verified local originals or retrieve the identical bytes. |
+| Manuscript workbook and H4 replay inputs | Tables 1–5, Figure 1, numerical inputs and plotting code for Figures 2–3, registered H4 sensitivity data and component contrasts | Manuscript exhibits, the original sensitivity calculation and the separate evaluation- and calibration-photographer resampling. |
+
+I store the SHA-256-checked numerical inputs as parts under [data/](data/). I use the same parts in the repository and Zenodo ZIP. After cloning or extracting the ZIP, I run the following in PowerShell with CPython 3.12.0. I document the GPU and full rerun in the [reproduction guide](docs/reproduction.md#full-reproduction) and record the checks in the [release verification](docs/verification.md).
+
+```powershell
+py -3.12 -B materialize_data.py
+py -3.12 -m pip install -r historical/primary/requirements.txt
+py -3.12 -B historical/primary/reproduce_primary.py --sizing --output replay/historical
+py -3.12 -B verify.py
+```
+
+I record the 100.795 GB of original photograph files in the manifest. I retrieve the images from [iNaturalist Open Data](https://github.com/inaturalist/inaturalist-open-data) under their recorded CC BY or CC0 terms. I retrieve the pinned detector and checkpoint files from the [original distribution](https://github.com/facebookresearch/ssl_watermarking/tree/3e65334bd28ecbc66756f0179def9dc4c88a6acc). I include numeric group labels for resampling and omit personal author metadata.
+
 I provide the H4 data and code for reproducing the manuscript's main tables and numerical plots. I compare binary calibration (B) with calibration that retains continuous projection scores (T1, also called C+) for one fixed zero-bit detector at a nominal false-positive rate (FPR) of 0.001. I use 9,000 calibration photographs, 192 evaluation keys and two evaluation rosters of 30,000 unmarked photographs each.
 
 ## Main results
@@ -134,7 +156,7 @@ I install the following exact versions, including Matplotlib's dependencies, fro
 
 ### Recorded original image-scoring environment
 
-I record this environment for the original experiment. I use the files in this package to replay saved forecasts and counts on CPU.
+I record this environment for the original experiment. I use the workbook for the CPU replay and the original-image manifest for the H4 GPU replay.
 
 | Program, library, or hardware | Recorded version or specification | How I used it |
 | --- | --- | --- |
@@ -179,4 +201,4 @@ I use the supplied Figure 1 as the static workflow illustration. In the [reprodu
 | [Exact plotting versions](requirements-plot.txt) | Verified version pins for optional plotting |
 | [SHA256SUMS](SHA256SUMS) | Package checksums |
 
-I release this reproduction package as **v1.1.1**. I start from the frozen forecasts, aggregate counts and archived interval endpoints. Image scoring, refitting from raw features and new photographer resampling require the original study inputs. [Scope and rights](LICENSE_STATUS.md)
+I release this reproduction package as **v2.0.0**. I start from the frozen forecasts, aggregate counts and archived interval endpoints. Image scoring, refitting from raw features and new photographer resampling require the original study inputs. [Scope and rights](LICENSE_STATUS.md)

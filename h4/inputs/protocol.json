@@ -1,0 +1,490 @@
+{
+  "active_hypotheses": [
+    "H4"
+  ],
+  "calibration_spec": {
+    "author_variance_penalty": {
+      "B": "original unpenalized fit",
+      "alpha": 0.001,
+      "conditions": [
+        "Cplus",
+        "Cplus_permuted"
+      ],
+      "lambda": 0.016,
+      "objective_addition": "lambda/(N*alpha^2) sum_g [(-2/K)(c_g-n_g*e)'(q_Cplus-q_B)]^2"
+    },
+    "columns": {
+      "B": [
+        "p0",
+        "e",
+        "g"
+      ],
+      "Cplus": [
+        "p0",
+        "e",
+        "g",
+        "t"
+      ]
+    },
+    "constraint": "w>=0, sum(w)=1",
+    "fold_weighting": "image_count",
+    "folds": 5,
+    "objective": "sum_f n_f/(N*192) * ||X_f w - y_f||^2 (held-out author folds) + registered author-variance penalty for Cplus and Cplus_permuted",
+    "permutation_control": "t_shift[k] = t[(k-1) mod 192] over ascending key ids",
+    "prediction_formula": "q = ((x0*w0 + x1*w1) + x2*w2) + x3*w3 (float64, this order)",
+    "tail": {
+      "exponent": 1.2,
+      "power": 4.0
+    },
+    "tie_break": "minimum euclidean norm"
+  },
+  "code": {
+    "files": {
+      "reproduction/recount_h4_h5.py": "37c18f8a2b9f12413f437ce4d049c2fba00c8ef3bbd13b5635a9a4772eae26dd",
+      "scripts/Invoke-H4H5.ps1": "858990875c4ec4b5e3caf919ae495c28e9282e08b2fcfcbefca017c76300ee42",
+      "src/sl02/followup_h4_h5/__init__.py": "560dbc66ad0cd1a8230821bcabe9f80bc275cd6beb9fc8b277048bacecdb068d",
+      "src/sl02/followup_h4_h5/author_variance.py": "bbcc53117bd616e004558a8a397bee080ab7b0442d75bd2219c02cbff5b8f14c",
+      "src/sl02/followup_h4_h5/bits.py": "fa16b76f51716c910bda546e5eae39d91c63800f46e0f11198b4c032d5a7902d",
+      "src/sl02/followup_h4_h5/calibration.py": "9f14c169c851f28abb39123b1ee833feb6b34be0b22b6789fe4f6f138162b4ca",
+      "src/sl02/followup_h4_h5/cli.py": "0bd73d191599fbd0b0cab3021f874677a34cc49ed9805f64dd410bb529de0683",
+      "src/sl02/followup_h4_h5/contracts.py": "346bc6c66a25b33f5e6989290cb65bf20b7981131558ea26ab4616edd4e42ec7",
+      "src/sl02/followup_h4_h5/detector.py": "d63c10f7423ea061f6ea3a7b77fc3154381c242050661fe3d228f0029ad8e18e",
+      "src/sl02/followup_h4_h5/endpoints.py": "48a3074cafd56ed1bd3d07e7880b17c85d46a01c0a212bb6291e524ef8207a9b",
+      "src/sl02/followup_h4_h5/exact.py": "fc15a0ab27d6e7affc1d98247a24864c74c932ef45246d7177cb49debd35c36c",
+      "src/sl02/followup_h4_h5/exclusions.py": "7944d05645f57d005f8526ace7d0849319dcbcd7c7d453bc0b7e28ac25708dac",
+      "src/sl02/followup_h4_h5/export.py": "24ef6cff2ea4aa727da735b5d0eaf7e108009b5adf929864f168cb6bcbcf22e7",
+      "src/sl02/followup_h4_h5/featurestore.py": "1a6195adb5361ec1a2422aa6f3cbfec4c6c055ac8e021d8476104ec63c46ead5",
+      "src/sl02/followup_h4_h5/fitting.py": "09600be3b01d0dc4f216e648a1ad9ef2552364c37f64c497d996ee92b71685be",
+      "src/sl02/followup_h4_h5/fixture.py": "71ea660cde67ff04ca0779042732159ce02e8df6d049a682377ec318bd94ef2e",
+      "src/sl02/followup_h4_h5/fork.py": "74e6a9cb5f0a31b0d352cfc4a6fccc9353df9ec95b88d0650320be5bcab3f427",
+      "src/sl02/followup_h4_h5/gpu.py": "af9e0d55785b6735d62a30483253f876471bbbb41496f4bf293da0779bdc0576",
+      "src/sl02/followup_h4_h5/gpu_acg.py": "ee33bc7ac14edd5d1e4a8f2b88bcbf8848b7acbd28fd48fbd1976d040cb5eecc",
+      "src/sl02/followup_h4_h5/gpu_bingham.py": "21ce687c0e2a1d5a76b5bc4e304fcf72537cf797e7ca4f8bb7765cda0a8dfde9",
+      "src/sl02/followup_h4_h5/gpu_rng.py": "6158aedfcb730a3723843108cf6ba7612e985a6e6ecfec1905928fc25ceb3d01",
+      "src/sl02/followup_h4_h5/gpu_special.py": "852d75b5d11294e10cd36627bcffe72f7cc10ce2e41506add68d9befa69e9be8",
+      "src/sl02/followup_h4_h5/historical.py": "c964fe4c9725a2937b045da4acac21cdb7fc3e006514e27f11a4082ba6148a03",
+      "src/sl02/followup_h4_h5/modespec.py": "e6b49e189c4b8d9c02b0264914c3265e7dbbd97583111441b259b8597c81afb6",
+      "src/sl02/followup_h4_h5/precision.py": "e45fc9c91b5cd5e10f524a6a1b9074d0748033ff9c7a0aa0b0a883a6b6c0c659",
+      "src/sl02/followup_h4_h5/priors.py": "ccabd3418e9b2835528ac17e86c596ebfab92fddbdde6a834a504aa3ff3286bc",
+      "src/sl02/followup_h4_h5/rankings.py": "917a48a01d012788708b016d3ed785bf5b803634a373f1b3b7ca6b008da364e1",
+      "src/sl02/followup_h4_h5/roster.py": "83a6c945de8d5c3ae94b29099fe09713a8c08d0ade1c3f0e77f30452cc20d1bd",
+      "src/sl02/followup_h4_h5/runtime.py": "ec7c9cb915435715c77ac03c55a0f5d272e12812c2d10220bfa5d6644c2779a6",
+      "src/sl02/followup_h4_h5/scoring.py": "43bbeb72dc6459015fec755ecd6cb43c573cfd6f3cb84ddd538dc1cd7e5cfafa",
+      "src/sl02/followup_h4_h5/screening.py": "28c27ca8c91e20626c8ec309df77911880b16db18fa5fff3a1f7a3ebdbc12f3b",
+      "src/sl02/followup_h4_h5/sensitivity.py": "97c355af02d8e9e0c0699f0de3c7aee1b48ad908eec822dfefed00357dfe7cb1",
+      "src/sl02/followup_h4_h5/stage_base.py": "82ff09706017e71cdd27b6e60c9d50a054af7f631dd550d20915dad476b1d2f1",
+      "src/sl02/followup_h4_h5/stage_data.py": "858687b0d0c7e9fc9855dac89e3cbe1dacd319890f745f43b2d4059f864fc560",
+      "src/sl02/followup_h4_h5/stage_design.py": "7fd42acab487e6693f840f34a94b5b6030a64f28f389faabaa4f2ca034cf08c6",
+      "src/sl02/followup_h4_h5/stage_env.py": "10a612e897bad0b37e239a21637f6ea992d0b2875f810c0d2d6b5e7af85abbb3",
+      "src/sl02/followup_h4_h5/stage_eval.py": "1a931ffe0f404fe5f3424ffbfc99618c4a8eb47dd09c4152ef962e6c2d1f77a5",
+      "src/sl02/followup_h4_h5/stage_final.py": "a650784aad03bb495f1bd804f5ee858016f34e18bbb324f4fe6ff96f803edd8e"
+    },
+    "sha256": "51d9e8aee879c0ee9bacf05ea812d0efc6fe4009a1abec051ef1210df6a73708"
+  },
+  "constants": {
+    "alpha": 0.001,
+    "blocks": 32,
+    "dim": 2048,
+    "folds": 5,
+    "keys": 192,
+    "max_per_author": 10,
+    "top_k": 20
+  },
+  "detector_policy": {
+    "angle": 1.498090700038472,
+    "chunk_rows": 512,
+    "detector": {
+      "assets": {
+        "device": "cuda",
+        "dtype": "float32",
+        "encoder_path": "E:\\RCE\\PAPER9\\weights\\dino_r50_plus.pth",
+        "encoder_sha256": "ab26d85d00cb1be8e757cf8820cf0fd8aa729ea7e21b1cf6c44875952ba8eb0f",
+        "max_image_pixels": 40000000,
+        "model_name": "resnet50",
+        "official_commit": "3e65334bd28ecbc66756f0179def9dc4c88a6acc",
+        "official_repo": "E:\\RCE\\PAPER9\\vendor\\ssl_watermarking",
+        "whitening_mode": "whitening",
+        "whitening_path": "E:\\RCE\\PAPER9\\weights\\out2048_yfcc_orig.pth",
+        "whitening_sha256": "4b256188454d8f7cf440de048df398e2a3209136a52cd7cdac834f5792f526a3"
+      },
+      "detector": "dino_r50_whitening",
+      "files_sha256": {
+        "vendor:decode.py": "96aa1e7414bcc5c864e448c6940556cf7e383bc7c64e861fec4e70f4d134321e",
+        "vendor:utils.py": "a909f355929894e6dc3fcd17b22485c5d93edd01f463b0f96fb0a48e2ad528cd",
+        "vendor:utils_img.py": "4393c573df0215b3d118f8fefe8638628b0038e7cf01c10bbbe1e4a3fab9c59b",
+        "weights:encoder": "ab26d85d00cb1be8e757cf8820cf0fd8aa729ea7e21b1cf6c44875952ba8eb0f",
+        "weights:whitening": "4b256188454d8f7cf440de048df398e2a3209136a52cd7cdac834f5792f526a3"
+      },
+      "gpu_profile_sha256": "3f389384cc55163a214b5e33b020de788e945f7206c8692b9285458c677c4727"
+    },
+    "event_rule": "official CUDA FP32 R>0; R==0 is negative",
+    "extract_group": 64,
+    "rho_f32": 189.50877380371094,
+    "tau": 0.07264158871653113,
+    "tf32_cudnn": false,
+    "tf32_matmul": false
+  },
+  "environment": {
+    "arch_list": [
+      "sm_50",
+      "sm_60",
+      "sm_61",
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "capability": [
+      12,
+      0
+    ],
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "numpy": "2.3.5",
+    "python": "3.12.0",
+    "tf32_cudnn": false,
+    "tf32_matmul": false,
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128",
+    "vram_bytes": 17094344704
+  },
+  "fit_spec": {
+    "acg": {
+      "normalizer": "closed form",
+      "rank": 8,
+      "ridge": 0.001,
+      "shape_bound": 1.3862943611198906
+    },
+    "axes": "eigh(U'U/n), top-|lambda-1/d|, largest coordinate positive",
+    "bingham": {
+      "components": 1,
+      "normalizer": "exact deterministic Bromwich inversion (no Monte Carlo bank)",
+      "rank": 8,
+      "ridge": 0.001,
+      "theta_bound": 0.35
+    },
+    "optimizer": {
+      "ftol": 1e-09,
+      "gtol": 1e-05,
+      "maxiter": 250,
+      "method": "batched projected Newton, backtracking line search, KKT verified on GPU"
+    },
+    "tail_tolerance_fpr": 1e-10
+  },
+  "hypotheses": {
+    "H4": {
+      "margin": "1/100000000",
+      "rule": "all four Δ(model,view) strictly above margin",
+      "unit": "FPR^2"
+    },
+    "H5": {
+      "margin": "1/20000",
+      "rule": ">=4 positive and >=4 negative blocks, both views",
+      "unit": "FPR"
+    }
+  },
+  "independent_h4": {
+    "d2_audit_sha256": "d4f58f1fc137ade55bc4dde3dd7da69d077a9805b0da001e828fd90e7550a504",
+    "fixed_final_roster": {
+      "authors": 8560,
+      "metadata_only": true,
+      "path": "reports/h4_03_roster/h4-03-inat-20261214-210705/candidate_roles.jsonl",
+      "role_counts": {
+        "C": 9000,
+        "F00_160": 160,
+        "F01_160": 160,
+        "F02_160": 160,
+        "F03_160": 160,
+        "F04_160": 160,
+        "F05_160": 160,
+        "F06_160": 160,
+        "F07_160": 160,
+        "F08_160": 160,
+        "F09_160": 160,
+        "F10_160": 160,
+        "F11_160": 160,
+        "F12_160": 160,
+        "F13_160": 160,
+        "F14_160": 160,
+        "F15_160": 160,
+        "F16_160": 160,
+        "F17_160": 160,
+        "F18_160": 160,
+        "F19_160": 160,
+        "F20_160": 160,
+        "F21_160": 160,
+        "F22_160": 160,
+        "F23_160": 160,
+        "F24_160": 160,
+        "F25_160": 160,
+        "F26_160": 160,
+        "F27_160": 160,
+        "F28_160": 160,
+        "F29_160": 160,
+        "F30_160": 160,
+        "F31_160": 160,
+        "V1": 30000,
+        "V2": 30000
+      },
+      "rows": 74120,
+      "sha256": "11f739c47a6d38f69d80214f2929a5de6c223cd663fc62a0a467d87a37c48201"
+    },
+    "h5_reservations_sha256": "7fd8088c31a9c316ceb46d5ef0c8eac4f2ee85d4532fcbdbf7ee284701a9df25",
+    "independent_protocol_sha256": "078552d162d1b8887054858f96641a2511c77b9ddf7ea742beeacfc38fe1e5b6",
+    "independent_result_sha256": "52cc4334174b7517e35295290ef0c8bf24580feccc8f66d260a792890e486da5",
+    "penalty_lambda": 0.016,
+    "precision_p90_by_panel": {
+      "D1": {
+        "mc_lower": 5.6895112762453495e-09,
+        "mc_upper": 5.931605243119373e-09,
+        "p90": 5.795520874148722e-09,
+        "replicates": 10000
+      },
+      "D2": {
+        "mc_lower": 6.437282069348424e-09,
+        "mc_upper": 6.699484630407138e-09,
+        "p90": 6.587707335866009e-09,
+        "replicates": 10000
+      }
+    }
+  },
+  "interpretation": {
+    "fixture_not_evidence": false,
+    "h4_precision_does_not_imply_effect": true
+  },
+  "keys_sha256": "4baaeafaf099d2289ddebc15204adafe8d9bbab1ebe58d787fdf2875e1cd0f7f",
+  "mode": "Research",
+  "n4": 30000,
+  "n5": null,
+  "ordering_spec": {
+    "hash": "SHA-256 of UTF-8 'protocol_id|namespace|normalized_id', then the id",
+    "image_id": "pinned iNaturalist photo ID",
+    "namespaces": [
+      "author",
+      "image",
+      "fold-author"
+    ],
+    "role_tie": "ASCII ascending role id",
+    "roster_binding": "read only the fixed final candidate manifest for later acquisition"
+  },
+  "parent": {
+    "prior_y03_sha256": "5aba3ea44c69c9779e0beec58d91e9df091ed3b392af74a5ee7da46769ebaafb",
+    "reason": "Verified independent λ=0.016 Y02 sizing and fixed iNaturalist H4 roster",
+    "reference_access_before_fork": false,
+    "run_id": "smoke-research-y00"
+  },
+  "physical_sizes": {
+    "V1": 30000,
+    "V2": 30000
+  },
+  "policy_overrides": {},
+  "policy_overrides_applied": [],
+  "protocol_id": "PAPER9-H4H5-v1",
+  "ranking_spec": {
+    "candidate": {
+      "alpha": 0.001,
+      "gamma": 0.5,
+      "independent_share": 0.55,
+      "power": 1.0,
+      "rank": 4
+    },
+    "candidate_order_scale": "unshrunk score (gamma=1) when gamma>0",
+    "g160": "mean squared projection over the 160 rows",
+    "g240": "mean squared projection over the 160+80 rows",
+    "tie_rule": "descending score, ascending key id",
+    "top_k": 20
+  },
+  "rng": {
+    "keys": "splitmix64-counter-gpu-v1 seeded by SHA-256(seed_text)[:16]",
+    "precision_bootstrap": {
+      "generator": "CounterRng",
+      "seed_words": [
+        741205,
+        "v",
+        "n",
+        "rep"
+      ]
+    },
+    "sensitivity": {
+      "reps": 2000,
+      "seed_words": [
+        741205,
+        "sensitivity",
+        "view"
+      ]
+    }
+  },
+  "role_targets": [
+    [
+      "F00_160",
+      160
+    ],
+    [
+      "F01_160",
+      160
+    ],
+    [
+      "F02_160",
+      160
+    ],
+    [
+      "F03_160",
+      160
+    ],
+    [
+      "F04_160",
+      160
+    ],
+    [
+      "F05_160",
+      160
+    ],
+    [
+      "F06_160",
+      160
+    ],
+    [
+      "F07_160",
+      160
+    ],
+    [
+      "F08_160",
+      160
+    ],
+    [
+      "F09_160",
+      160
+    ],
+    [
+      "F10_160",
+      160
+    ],
+    [
+      "F11_160",
+      160
+    ],
+    [
+      "F12_160",
+      160
+    ],
+    [
+      "F13_160",
+      160
+    ],
+    [
+      "F14_160",
+      160
+    ],
+    [
+      "F15_160",
+      160
+    ],
+    [
+      "F16_160",
+      160
+    ],
+    [
+      "F17_160",
+      160
+    ],
+    [
+      "F18_160",
+      160
+    ],
+    [
+      "F19_160",
+      160
+    ],
+    [
+      "F20_160",
+      160
+    ],
+    [
+      "F21_160",
+      160
+    ],
+    [
+      "F22_160",
+      160
+    ],
+    [
+      "F23_160",
+      160
+    ],
+    [
+      "F24_160",
+      160
+    ],
+    [
+      "F25_160",
+      160
+    ],
+    [
+      "F26_160",
+      160
+    ],
+    [
+      "F27_160",
+      160
+    ],
+    [
+      "F28_160",
+      160
+    ],
+    [
+      "F29_160",
+      160
+    ],
+    [
+      "F30_160",
+      160
+    ],
+    [
+      "F31_160",
+      160
+    ],
+    [
+      "C",
+      9000
+    ],
+    [
+      "V1",
+      30000
+    ],
+    [
+      "V2",
+      30000
+    ]
+  ],
+  "run_id": "h4-inat-lambda016-20261218",
+  "schema": "paper9-h4h5-y03-protocol-v1",
+  "spec": {
+    "blocks": 32,
+    "calibration": 9000,
+    "chunk_rows": 512,
+    "extract_group": 64,
+    "extras": {},
+    "fit_aux": 80,
+    "fit_main": 160,
+    "folds": 5,
+    "h4_tolerance": "1/100000000",
+    "h5_tolerance": "1/20000",
+    "historical_rows": null,
+    "keys": 192,
+    "max_per_author": 10,
+    "mode": "Research",
+    "n_candidates": [
+      15000,
+      20000,
+      25000,
+      30000
+    ],
+    "reps": 10000,
+    "sens_reps": 2000
+  },
+  "spec_sha256": "1f260c4a1b10f0fdb14bbd626872ab2584722b5ab82c117974c5071a6834583d",
+  "y02_sizing_sha256": "ab839c006d9759bc62bb50d726a01261d3d6b88c0a7009228c6ecb2b4cd60437"
+}

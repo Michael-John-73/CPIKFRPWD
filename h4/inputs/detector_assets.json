@@ -1,0 +1,24 @@
+{
+  "checkout": "https://github.com/facebookresearch/ssl_watermarking.git",
+  "commit": "3e65334bd28ecbc66756f0179def9dc4c88a6acc",
+  "files": {
+    "vendor/ssl_watermarking/decode.py": {
+      "sha256": "96aa1e7414bcc5c864e448c6940556cf7e383bc7c64e861fec4e70f4d134321e"
+    },
+    "vendor/ssl_watermarking/utils.py": {
+      "sha256": "a909f355929894e6dc3fcd17b22485c5d93edd01f463b0f96fb0a48e2ad528cd"
+    },
+    "vendor/ssl_watermarking/utils_img.py": {
+      "sha256": "4393c573df0215b3d118f8fefe8638628b0038e7cf01c10bbbe1e4a3fab9c59b"
+    },
+    "weights/dino_r50_plus.pth": {
+      "origin": "https://dl.fbaipublicfiles.com/ssl_watermarking/dino_r50_plus.pth",
+      "sha256": "ab26d85d00cb1be8e757cf8820cf0fd8aa729ea7e21b1cf6c44875952ba8eb0f"
+    },
+    "weights/out2048_yfcc_orig.pth": {
+      "origin": "https://dl.fbaipublicfiles.com/ssl_watermarking/out2048_yfcc_orig.pth",
+      "sha256": "4b256188454d8f7cf440de048df398e2a3209136a52cd7cdac834f5792f526a3"
+    }
+  },
+  "note": "Obtain these files from the providers subject to their own terms. Neither photos nor model weights are bundled."
+}

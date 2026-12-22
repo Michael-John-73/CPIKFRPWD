@@ -1,0 +1,6 @@
+# PAPER9 H4/H5 independent recount - runtime
+python >= 3.10
+torch (CUDA build, e.g. 2.7.1+cu128)   # GPU only: there is NO CPU fallback
+numpy
+# no network, no sl02 sources, no original images are needed
+# run:  python -I -B recount_h4_h5.py [--replay-calibration]
